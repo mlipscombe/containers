@@ -173,7 +173,7 @@ jobs:
             *.labels.org.opencontainers.image.vendor=${{ github.repository_owner }}
             ${{ inputs.release && format('*.output=type=image,name=ghcr.io/{0}/{1},push-by-digest=true,name-canonical=true,push=true', github.repository_owner, matrix.image.name) || '*.output=type=docker' }}
             *.platform=${{ matrix.platform }}
-            *.tags=
+            *.tags=${{ !inputs.release && format('localhost/{0}:test', matrix.image.name) || '' }}
           source: ./apps/${{ inputs.app }}
           targets: ${{ matrix.image.target }}
 
@@ -183,7 +183,7 @@ jobs:
         with:
           app: ${{ inputs.app }}
           config: ${{ matrix.image.tests }}
-          image: ${{ fromJSON(steps.bake.outputs.metadata)[matrix.image.target]['containerimage.config.digest'] }}
+          image: localhost/${{ matrix.image.name }}:test
           token: ${{ github.token }}
 
       - if: ${{ inputs.release }}

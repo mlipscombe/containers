@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=rhasspy/wyoming-faster-whisper
-  default = "v3.8.1"
+  default = "v3.12.0"
 }
 
 variable "SOURCE" {

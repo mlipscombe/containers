@@ -1,4 +1,4 @@
-FROM docker.io/nvidia/cuda:13.4.3-cudnn-runtime-ubuntu24.04
+FROM docker.io/nvidia/cuda:13.5.1-cudnn-runtime-ubuntu24.04
 
 ARG VERSION
 

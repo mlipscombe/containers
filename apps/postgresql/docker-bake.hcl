@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql versioning=loose
-  default = "18.6"
+  default = "18.7-system-trixie"
 }
 
 variable "POSTGRES_VERSION" {

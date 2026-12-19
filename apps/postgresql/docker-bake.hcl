@@ -19,7 +19,7 @@ variable "POSTGRES_MAJOR" {
 
 variable "PG_TEXTSEARCH_VERSION" {
   // renovate: datasource=github-releases depName=timescale/pg_textsearch
-  default = "1.5.1"
+  default = "1.6.1"
 }
 
 variable "SOURCE" {

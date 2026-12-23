@@ -1,5 +1,5 @@
 ARG VERSION
-FROM alpine:3.21.9
+FROM alpine:3.21.10
 
 RUN	apk --no-cache update  \
     && apk add --no-cache \

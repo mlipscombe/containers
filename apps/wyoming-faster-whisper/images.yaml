@@ -1,0 +1,8 @@
+---
+images:
+  - name: wyoming-faster-whisper
+    target: image
+    tests: tests.yaml
+  - name: wyoming-faster-whisper-cpu
+    target: image-cpu
+    tests: tests.yaml

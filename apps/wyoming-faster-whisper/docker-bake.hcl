@@ -44,3 +44,8 @@ target "image-all" {
     "linux/arm64"
   ]
 }
+
+target "image-cpu" {
+  inherits = ["image"]
+  dockerfile = "Dockerfile.cpu"
+}

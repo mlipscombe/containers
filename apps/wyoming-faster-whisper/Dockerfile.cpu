@@ -1,0 +1,25 @@
+# Keep Python 3.12 for the cluster's pinned Sherpa wheels. CPU inference uses
+# CTranslate2 or Sherpa directly and needs neither the CUDA runtime nor Torch.
+FROM docker.io/library/python:3.12-slim-bookworm
+
+ARG VERSION
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends catatonit libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m venv /app \
+    && /app/bin/python3 -m pip install --no-cache-dir \
+        "wyoming-faster-whisper @ https://github.com/rhasspy/wyoming-faster-whisper/archive/refs/tags/${VERSION}.tar.gz" \
+    && /app/bin/python3 -m pip check \
+    && mkdir /config && chown nobody:nogroup /config
+
+COPY ./entrypoint.sh /entrypoint.sh
+
+USER nobody:nogroup
+ENV HOME=/config HF_HUB_CACHE=/config/.cache
+WORKDIR /config
+RUN /app/bin/python3 -c 'from faster_whisper import WhisperModel; from wyoming_faster_whisper import __main__' \
+    && /entrypoint.sh --help >/dev/null
+
+VOLUME ["/config"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "/entrypoint.sh"]

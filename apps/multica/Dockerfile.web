@@ -53,6 +53,7 @@ RUN chmod 755 /entrypoint.sh \
     && chown -R nextjs:nodejs /app /config
 
 USER nextjs
+RUN REMOTE_API_URL=http://api.example.test:8080 /entrypoint.sh --check-rewrites
 VOLUME ["/config"]
 
 EXPOSE 3000

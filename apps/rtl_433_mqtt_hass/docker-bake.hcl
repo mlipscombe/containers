@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=merbanan/rtl_433
-  default = "25.02"
+  // renovate: datasource=github-releases depName=merbanan/rtl_433 versioning=loose
+  default = "25.12"
 }
 
 variable "SOURCE" {

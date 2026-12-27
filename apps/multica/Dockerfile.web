@@ -25,7 +25,7 @@ RUN grep -F 'apiBaseUrl={apiBaseUrl}' /src/apps/web/components/web-providers.tsx
     && for patch_file in /tmp/patches/*.patch; do patch -p1 --forward --fuzz=3 < "$patch_file" || exit 1; done \
     && grep -F 'proxyClientMaxBodySize: "1gb"' /src/apps/web/next.config.ts \
     && grep -F 'variable: "--font-inter"' /src/apps/web/app/layout.tsx \
-    && grep -F -- '--font-sans: var(--font-inter)' /src/apps/web/app/globals.css \
+    && grep -E -- '^[[:space:]]*--font-sans:.*var\(--font-inter\)' /src/apps/web/app/globals.css \
     && pnpm install --frozen-lockfile \
     && pnpm --filter @multica/web build
 

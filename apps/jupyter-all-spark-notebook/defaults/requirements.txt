@@ -1,6 +1,6 @@
-# Notebook 7.5 in the base image requires JupyterLab >=4.5,<4.6.
-# renovate: allowedVersions=">=4.5.0 <4.6.0"
-jupyterlab>=4.5.0,<4.6.0
+# Use the compatible Notebook, JupyterLab and NumPy versions from the base image.
+notebook
+jupyterlab
 
 # renovate: allowedVersions=">=0.17.0 <0.18.0"
 jedi<0.20.2,>=0.20.1
@@ -10,9 +10,8 @@ pyspark<4.3.0,>=4.2.0
 
 findspark
 networkx
-# Numba 0.62 in the base image requires NumPy <2.4.
-numpy<2.4
-gensim
+numba
+numpy
 pandas
 beautifulsoup4
 keras

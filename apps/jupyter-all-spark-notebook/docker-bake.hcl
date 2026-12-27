@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=quay.io/jupyter/all-spark-notebook versioning=regex:^(?<major>\d{4})-(?<minor>\d{2})-(?<patch>\d{2})$
-  default = "2026-12-03"
+  default = "2026-12-27"
 }
 
 variable "SOURCE" {

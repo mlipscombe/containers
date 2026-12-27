@@ -20,8 +20,8 @@ RUN \
 RUN \
     set -eux; \
     case "${TARGETARCH}" in \
-        amd64) sha256="6adc4c390c61109af337c5d5c15239623d6fc8b89e972625de04f52a5771cebf" ;; \
-        arm64) sha256="54843473cbad144812be0437bc708233087c7823018700ffb99a2fb92d1466bb" ;; \
+        amd64) sha256="3cb5e370ec4f3f2903c804600ffd4db307f86d440824ba293713f70300232bc9" ;; \
+        arm64) sha256="f97d95b04e5b749f7cac15ab73228542a206ce29d66973fe3562aeb6dca6ade8" ;; \
         *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     artifact="pg-textsearch-v${PG_TEXTSEARCH_VERSION}-pg${PG_MAJOR}-${TARGETARCH}.zip"; \

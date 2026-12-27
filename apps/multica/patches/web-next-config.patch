@@ -1,14 +1,8 @@
-diff --git a/apps/web/next.config.ts b/apps/web/next.config.ts
 --- a/apps/web/next.config.ts
 +++ b/apps/web/next.config.ts
-@@ -27,7 +27,10 @@ const nextConfig: NextConfig = {
-   ...(allowedDevOrigins && allowedDevOrigins.length > 0
-     ? { allowedDevOrigins }
-     : {}),
-+  experimental: {
+@@ -52,4 +52,5 @@
+   transpilePackages: ["@multica/core", "@multica/ui", "@multica/views", "@multica/ee"],
+   experimental: {
 +    proxyClientMaxBodySize: "1gb",
-+  },
-   images: {
-     formats: ["image/avif", "image/webp"],
-     qualities: [75, 80, 85],
-   },
+     // Workspace pages are client components over TanStack Query, so a route's
+     // RSC payload is the same on every visit. Reusing a visited or prefetched

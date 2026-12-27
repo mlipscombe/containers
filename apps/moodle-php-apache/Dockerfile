@@ -2,11 +2,11 @@
 
 # Preserve Moodle's extensions and entrypoint while upstream images catch up
 # with the PHP security release. Patch releases share the PHP extension ABI.
-FROM moodlehq/moodle-php-apache:8.4@sha256:3e910075c08dc73c8e18732f5e80c8fb9a60ae72eaf52b1ee198bb510e4fd9d6 AS moodle
+FROM moodlehq/moodle-php-apache:8.4@sha256:48699307e9cc5286181f08465706dfceecef4b8b5a2cc2256c935b8be3d3ac1c AS moodle
 
 FROM moodle AS builder
-ARG VERSION=8.4.27
-ARG PHP_SOURCE_SHA256=dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0
+ARG VERSION=8.4.29
+ARG PHP_SOURCE_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47
 
 RUN set -eux; \
     php -r '$extensions = get_loaded_extensions(); sort($extensions); file_put_contents("/tmp/extensions.json", json_encode($extensions));'; \
@@ -42,8 +42,8 @@ RUN set -eux; \
     cp /tmp/php.tar.xz /usr/src/php.tar.xz
 
 FROM moodle AS image
-ARG VERSION=8.4.27
-ARG PHP_SOURCE_SHA256=dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0
+ARG VERSION=8.4.29
+ARG PHP_SOURCE_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47
 ENV PHP_VERSION=${VERSION} \
     PHP_URL=https://www.php.net/distributions/php-${VERSION}.tar.xz \
     PHP_ASC_URL=https://www.php.net/distributions/php-${VERSION}.tar.xz.asc \
@@ -52,5 +52,5 @@ COPY --from=builder /usr/local/ /usr/local/
 COPY --from=builder /usr/lib/apache2/modules/libphp.so /usr/lib/apache2/modules/libphp.so
 COPY --from=builder /usr/src/php.tar.xz /usr/src/php.tar.xz
 RUN test "$(php -r 'echo PHP_VERSION;')" = "$PHP_VERSION" \
-    && php -r 'exit(PHP_VERSION_ID >= 80427 && PHP_VERSION_ID < 80500 ? 0 : 1);' \
+    && php -r 'exit(PHP_VERSION_ID >= 80429 && PHP_VERSION_ID < 80500 ? 0 : 1);' \
     && APACHE_DOCUMENT_ROOT=/var/www/html apache2ctl -t

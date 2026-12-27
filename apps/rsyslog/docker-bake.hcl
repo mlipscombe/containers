@@ -1,7 +1,7 @@
 target "docker-metadata-action" {}
 
 variable "APP" {
-  default = "caddy"
+  default = "rsyslog"
 }
 
 variable "VERSION" {

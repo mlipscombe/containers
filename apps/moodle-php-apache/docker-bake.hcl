@@ -5,11 +5,11 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  default = "8.4.27"
+  default = "8.4.29"
 }
 
 variable "PHP_SOURCE_SHA256" {
-  default = "dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0"
+  default = "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47"
 }
 
 variable "SOURCE" {

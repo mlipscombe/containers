@@ -2,7 +2,7 @@
 
 # Preserve Moodle's extensions and entrypoint while upstream images catch up
 # with the PHP security release. Patch releases share the PHP extension ABI.
-FROM moodlehq/moodle-php-apache:8.4@sha256:48699307e9cc5286181f08465706dfceecef4b8b5a2cc2256c935b8be3d3ac1c AS moodle
+FROM moodlehq/moodle-php-apache:8.6@sha256:47a1d34a5f742ff91a8fd61f5f32d4de65e5c19e9565470c4989bc75116461ca AS moodle
 
 FROM moodle AS builder
 ARG VERSION=8.4.29

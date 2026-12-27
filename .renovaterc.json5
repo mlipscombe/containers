@@ -44,6 +44,16 @@
   },
   packageRules: [
     {
+      description: ["The verified archive workflow updates pg_textsearch with both platform checksums"],
+      matchPackageNames: ["timescale/pg_textsearch"],
+      enabled: false,
+    },
+    {
+      description: ["The Moodle extension ABI requires the PHP 8.4 base"],
+      matchPackageNames: ["moodlehq/moodle-php-apache"],
+      allowedVersions: "/^8[.]4$/",
+    },
+    {
       description: ["Keep PostgreSQL on the major supported by pg_textsearch binaries"],
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],

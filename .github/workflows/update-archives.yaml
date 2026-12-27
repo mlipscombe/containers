@@ -1,0 +1,41 @@
+---
+name: Update verified archives
+on:
+  schedule:
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [postgresql, moodle-php-apache]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update-archives.py "${{ matrix.app }}"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        with:
+          app-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: verified-archives/${{ matrix.app }}
+          title: "release(${{ matrix.app }}): update verified source archives"
+          commit-message: "release(${{ matrix.app }}): update verified source archives"
+          body: "Update the source version together with its checked SHA-256 values. Review compatibility and both platform builds before merging."
+          sign-commits: true
+          token: ${{ steps.app-token.outputs.token }}

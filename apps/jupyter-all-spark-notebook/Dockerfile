@@ -23,9 +23,10 @@ RUN npm install -g bash-language-server dockerfile-language-server-nodejs \
 
 USER $NB_UID
 
-RUN python -m pip install --upgrade pip
+# PyPI has no CPython 3.14 wheels for Gensim 4.4. Use conda-forge on both architectures.
+RUN conda install --yes --freeze-installed -c conda-forge gensim && conda clean --all --yes
 
 COPY ./defaults/requirements.txt /
-RUN pip install --upgrade -r /requirements.txt && pip check
+RUN python -m pip install --no-cache-dir -r /requirements.txt && python -m pip check && python -c "import gensim"
 
 COPY ./defaults/config/ /home/$NB_USER/.jupyter/
